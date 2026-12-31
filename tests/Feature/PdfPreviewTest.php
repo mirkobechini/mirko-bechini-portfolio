@@ -592,7 +592,8 @@ class PdfPreviewTest extends TestCase
         // Il disco temporaneo di Livewire (nei test è uno finto, in produzione il disco locale)
         $files = FileUploadConfiguration::storage()->allFiles(FileUploadConfiguration::path());
 
-        return array_values(array_filter($files, fn (string $file): bool => str_ends_with(strtolower($file), '.pdf')));
+        // Si guarda il contenuto e non il nome: Livewire salva i file temporanei come .bin
+        return array_values(array_filter($files, fn (string $file): bool => str_starts_with((string) FileUploadConfiguration::storage()->get($file), '%PDF')));
     }
 
     public function test_the_temporary_pdf_is_deleted_after_a_successful_conversion(): void
